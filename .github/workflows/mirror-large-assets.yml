@@ -10,6 +10,10 @@ on:
         description: 'Skip the first N missing assets, so long runs can be paged'
         required: false
         default: '0'
+      min_bytes:
+        description: 'Only mirror assets >= N bytes (0 = 100 MiB default)'
+        required: false
+        default: '0'
 concurrency:
   group: maam-asset-mirror
   cancel-in-progress: false
@@ -25,7 +29,7 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           UPSTREAM: ldjx7/multi-agent-account-manager
           FORK: fnjerry/multi-agent-account-manager
-          MIN_BYTES: 104857600
+          MIN_BYTES: ${{ inputs.min_bytes || '104857600' }}
           MAX_ASSETS: ${{ inputs.max_assets || '0' }}
           OFFSET: ${{ inputs.offset || '0' }}
         run: |
